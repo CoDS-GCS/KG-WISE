@@ -1,5 +1,12 @@
-# KG-WISE
-There is a growing demand for efficient graph neural networks (GNNs) during inference, especially for real-time applications on large knowledge graphs (KGs). GNN inference queries on KGs are computationally expensive and vary in complexity, as each query involves a different number of target nodes associated with sub- graphs of varying densities, structures, and sizes. GNN inference acceleration methods aim to instantiate from a given trained GNN model a smaller and efficient model, using approaches such as pruning, quantization, or knowledge distillation. However, these methods are not optimized for KGs and do not dynamically adjust the model reduction based on the complexity of the inference query. Moreover, they store the entire trained GNN model as a monolithic file, which leads to inefficiencies in both storage and inference with large KGs. This paper introduces KG-WISE, a scalable storage and inference system that decomposes GNN models trained in KGs into lower granularity components. The KG-WISE storage mechanism enables partial model loading based on the KG structure and model components. KG-WISE proposes a query-aware inference method that dynamically adjusts the reduced model based on the inference query complexity. Our evaluation spans six real KGs with up to 42 million nodes and 166 million edges from diverse domains with GNN models for node classification and link prediction. Our exper- iments show that KG-WISE outperforms state-of-the-art systems by reducing inference time by up to 90% and memory usage by up to 80% while achieving comparable or better model performance.
+# KG-WISE: Query-Aware GNN Inference on Large Knowledge Graphs
+
+KG-WISE speeds up the inference of graph neural networks (GNNs) on large knowledge graphs. It splits a trained model into small components and loads only the ones that a query needs. An LLM generates reusable query templates that extract the relevant subgraph for each task.
+
+**Paper:** [An LLM-Guided Query-Aware Inference System for GNN Models on Large Knowledge Graphs](https://doi.org/10.1109/ICDE65706.2026.00128), ICDE 2026. [arXiv](https://arxiv.org/abs/2603.04545)
+
+**Main result:** Up to 28× faster inference and 98% lower memory usage than state-of-the-art systems, with the same or better accuracy. The evaluation uses six knowledge graphs with up to 42 million nodes and 166 million edges.
+
+[Installation](#installation) | [Run the DBLP experiment](#running-dblp-experiment) | [Citation](#citation)
 
 <center>
 <figure>
@@ -87,6 +94,21 @@ python GNNaaS/models/Graph-SAINT.py --dataset_name <DatasetName>
 
 ### Note:
 To add your own knowledge graphs, you need to upload them to your RDF Engine and configure the endpoint from Constants.py and add API key for LLM_subgraph_sampler_rag.py
+
+## Citation
+
+If you use this work, please cite:
+
+```bibtex
+@inproceedings{kgwise,
+  author    = {Waleed Afandi and Hussein Abdallah and Ashraf Aboulnaga and Essam Mansour},
+  title     = {An LLM-Guided Query-Aware Inference System for GNN Models on Large Knowledge Graphs},
+  booktitle = {IEEE International Conference on Data Engineering (ICDE)},
+  pages     = {1675--1688},
+  year      = {2026},
+  doi       = {10.1109/ICDE65706.2026.00128}
+}
+```
 
 ## License
 
