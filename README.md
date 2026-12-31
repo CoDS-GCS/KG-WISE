@@ -88,5 +88,8 @@ python GNNaaS/models/Graph-SAINT.py --dataset_name <DatasetName>
 ### Note:
 To add your own knowledge graphs, you need to upload them to your RDF Engine and configure the endpoint from Constants.py and add API key for LLM_subgraph_sampler_rag.py
 
+## License
 
+Copyright 2026 Concordia Data Systems (CoDS) Lab, Concordia University, and the authors. Licensed under the [Apache License 2.0](LICENSE).
 
+Third-party code keeps its original license, including the GKD, MorsE, RGCN, and DQ code in `GNNaaS/models`.
